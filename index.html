@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <script>
+    tailwind = {};
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {}
+      }
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <title>ShopMate</title>
+  <style>
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.8s ease-out;
+    }
+    .fade-in.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100 transition-colors duration-500">
+
+  <header class="bg-gray-100 dark:bg-gray-800 mt-3 mx-3 px-6 py-4 rounded-lg shadow transition-colors duration-500">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <h1 class="text-2xl font-bold italic">ShopMate</h1>
+
+      <nav class="hidden md:flex space-x-8 text-lg font-bold italic">
+        <a href="#home" class="hover:text-blue-600">Home</a>
+        <a href="#products" class="hover:text-blue-600">Shop</a>
+        <a href="#about" class="hover:text-blue-600">About</a>
+        <a href="#contact" class="hover:text-blue-600">Contact</a>
+      </nav>
+
+      <div class="hidden md:flex items-center space-x-6 text-xl cursor-pointer">
+        <i class="fas fa-search hover:text-blue-600"></i>
+        <i class="fas fa-shopping-cart hover:text-blue-600"></i>
+        <button id="theme-toggle" aria-label="Toggle theme" class="ml-4 text-lg px-3 py-2 rounded-lg bg-gray-200 dark:bg-gray-700 transition">
+          🌙
+        </button>
+      </div>
+
+      <button id="menu-btn" class="md:hidden text-2xl focus:outline-none">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-gray-100 dark:bg-gray-800 rounded-lg mt-3 shadow-lg transition-colors duration-500">
+      <nav class="flex flex-col space-y-4 p-6 text-lg font-bold italic">
+        <a href="#home" class="hover:text-blue-600">Home</a>
+        <a href="#products" class="hover:text-blue-600">Shop</a>
+        <a href="#about" class="hover:text-blue-600">About</a>
+        <a href="#contact" class="hover:text-blue-600">Contact</a>
+      </nav>
+      <div class="flex justify-between items-center px-6 py-4 border-t dark:border-gray-700">
+        <div class="flex space-x-6 text-xl">
+          <i class="fas fa-search hover:text-blue-600"></i>
+          <i class="fas fa-shopping-cart hover:text-blue-600"></i>
+        </div>
+        <button id="theme-toggle-mobile" aria-label="Toggle theme (mobile)" class="ml-4 text-lg px-3 py-2 rounded-lg bg-gray-200 dark:bg-gray-700 transition">
+          🌙
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <div class="relative bg-[url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1600&q=80')] bg-cover bg-center h-[500px] flex mx-3 mt-2 rounded-lg flex-col justify-center items-center text-center text-white overflow-hidden">
+      <div class="absolute inset-0 bg-black/50"></div>
+      <div class="relative z-10 fade-in">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">New Arrivals are Here</h1>
+        <p class="text-lg md:text-xl mb-6">Trendy, affordable, and delivered to your door</p>
+        <button class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-lg shadow-lg transition transform hover:scale-105">
+          Shop Now
+        </button>
+      </div>
+    </div>
+
+    <section id="products" class="max-w-7xl mx-auto px-4 py-10">
+      <div class="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
+        <h2 class="text-3xl font-bold">Products</h2>
+        <select class="border rounded-lg px-3 py-2 text-gray-700 dark:text-gray-300 dark:bg-gray-800">
+          <option>Sort by</option>
+          <option>Price: Low → High</option>
+          <option>Price: High → Low</option>
+        </select>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <div class="bg-white dark:bg-gray-900 rounded-xl shadow-md overflow-hidden hover:shadow-xl transition group fade-in">
+          <img src="https://servis.pk/cdn/shop/files/L-EK-0600025L-GREEN...jpg?v=1756992497&width=533" alt="Sneakers" class="w-full h-60 object-cover transform group-hover:scale-105 transition duration-300">
+          <div class="p-5">
+            <h3 class="text-xl font-semibold mb-2">Casual Sneakers</h3>
+            <p class="text-gray-600 dark:text-gray-400 text-sm mb-3">Comfortable and stylish everyday sneakers.</p>
+            <p class="text-lg font-bold mb-4">$59.99</p>
+            <button onclick="addToCart('Casual Sneakers')" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-gray-900 rounded-xl shadow-md overflow-hidden hover:shadow-xl transition group fade-in">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdTMcVPsPBZSMlaNPiD5cqtbv9We1_Aiz0-A&s" alt="Headphones" class="w-full h-60 object-cover transform group-hover:scale-105 transition duration-300">
+          <div class="p-5">
+            <h3 class="text-xl font-semibold mb-2">Wireless Headphones</h3>
+            <p class="text-gray-600 dark:text-gray-400 text-sm mb-3">High-quality sound with noise cancellation.</p>
+            <p class="text-lg font-bold mb-4">$89.99</p>
+            <button onclick="addToCart('Wireless Headphones')" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-gray-900 rounded-xl shadow-md overflow-hidden hover:shadow-xl transition group fade-in">
+          <img src="https://www.tortugabackpacks.com/cdn/shop/collections/tbcollection_3dfa4ee5-6a62-4881-82d6-ba0ab100b1fd.jpg?v=1738606494" alt="Backpack" class="w-full h-60 object-cover transform group-hover:scale-105 transition duration-300">
+          <div class="p-5">
+            <h3 class="text-xl font-semibold mb-2">Travel Backpack</h3>
+            <p class="text-gray-600 dark:text-gray-400 text-sm mb-3">Durable and waterproof backpack for all journeys.</p>
+            <p class="text-lg font-bold mb-4">$74.99</p>
+            <button onclick="addToCart('Travel Backpack')" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-gray-900 rounded-xl shadow-md overflow-hidden hover:shadow-xl transition group fade-in">
+          <img src="https://xcessorieshub.com/wp-content/uploads/2023/10/Ultron-4-1.png" alt="Smart Watch" class="w-full h-60 object-cover transform group-hover:scale-105 transition duration-300">
+          <div class="p-5">
+            <h3 class="text-xl font-semibold mb-2">Smart Watch</h3>
+            <p class="text-gray-600 dark:text-gray-400 text-sm mb-3">Track your fitness and stay connected on the go.</p>
+            <p class="text-lg font-bold mb-4">$129.99</p>
+            <button onclick="addToCart('Smart Watch')" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-gray-900 rounded-xl shadow-md overflow-hidden hover:shadow-xl transition group fade-in">
+          <img src="https://www.eyewearlabs.com/cdn/shop/products/3_75fd7cd0-b1b7-4425-a4a8-4b85339f351f.png?crop=center&height=2000&v=1677489528&width=2000" alt="Sunglasses" class="w-full h-60 object-cover transform group-hover:scale-105 transition duration-300">
+          <div class="p-5">
+            <h3 class="text-xl font-semibold mb-2">Stylish Sunglasses</h3>
+            <p class="text-gray-600 dark:text-gray-400 text-sm mb-3">Protect your eyes with UV-blocking lenses.</p>
+            <p class="text-lg font-bold mb-4">$24.99</p>
+            <button onclick="addToCart('Stylish Sunglasses')" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-gray-900 rounded-xl shadow-md overflow-hidden hover:shadow-xl transition group fade-in">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRe2LMHavq__OVxYTnNh91TqPbjWcI_LwNLww&s" alt="Jacket" class="w-full h-60 object-cover transform group-hover:scale-105 transition duration-300">
+          <div class="p-5">
+            <h3 class="text-xl font-semibold mb-2">Winter Jacket</h3>
+            <p class="text-gray-600 dark:text-gray-400 text-sm mb-3">Stay warm with premium insulated material.</p>
+            <p class="text-lg font-bold mb-4">$99.99</p>
+            <button onclick="addToCart('Winter Jacket')" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">Add to Cart</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="bg-blue-600 text-white py-12 text-center fade-in">
+      <h2 class="text-3xl font-bold mb-4">Subscribe for 20% off your first order!</h2>
+      <p class="mb-6 text-lg">Get the latest updates, offers, and exclusive deals delivered to your inbox.</p>
+      <div class="flex flex-col sm:flex-row justify-center items-center gap-2">
+        <input id="email" type="email" placeholder="Enter your email" class="px-4 py-3 rounded-lg sm:rounded-l-lg sm:rounded-r-none w-72 text-black border focus:outline-none">
+        <button onclick="subscribeNewsletter()" class="bg-black hover:bg-gray-800 px-6 py-3 rounded-lg sm:rounded-r-lg sm:rounded-l-none font-semibold transition">
+          Subscribe
+        </button>
+      </div>
+      <p id="message" class="mt-4 text-sm"></p>
+    </section>
+
+    <div class="fixed bottom-6 right-6 bg-blue-600 text-white px-4 py-2 rounded-full shadow-lg flex items-center space-x-2">
+      <i class="fas fa-shopping-cart"></i>
+      <span id="cart-count">0</span>
+    </div>
+  </main>
+
+  <section id="contact" class="max-w-7xl mx-auto px-6 py-16 fade-in">
+    <h2 class="text-3xl font-bold text-center mb-8">Contact Us</h2>
+    <div class="flex justify-center">
+      <form class="max-w-md w-full space-y-4 bg-gray-100 dark:bg-gray-900 p-6 rounded-lg shadow transition">
+        <input type="text" placeholder="Your Name" class="w-full p-3 border rounded-lg focus:outline-blue-500 dark:bg-gray-800 dark:text-white">
+        <input type="email" placeholder="Your Email" class="w-full p-3 border rounded-lg focus:outline-blue-500 dark:bg-gray-800 dark:text-white">
+        <textarea placeholder="Your Message" rows="4" class="w-full p-3 border rounded-lg focus:outline-blue-500 dark:bg-gray-800 dark:text-white"></textarea>
+        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="bg-gray-100 dark:bg-gray-800 mt-10 py-8 mx-3 rounded-lg fade-in transition">
+    <div class="max-w-7xl mx-auto px-6 text-center space-y-8">
+      <ul class="flex flex-wrap justify-center space-x-6 text-lg font-semibold">
+        <li><a href="#home" class="hover:text-blue-600">Home</a></li>
+        <li><a href="#products" class="hover:text-blue-600">Shop</a></li>
+        <li><a href="#about" class="hover:text-blue-600">About</a></li>
+        <li><a href="#contact" class="hover:text-blue-600">Contact</a></li>
+      </ul>
+
+      <div class="flex justify-center space-x-6 text-2xl text-gray-600 dark:text-gray-300">
+        <a href="https://facebook.com" target="_blank" class="hover:text-blue-600"><i class="fab fa-facebook"></i></a>
+        <a href="https://twitter.com" target="_blank" class="hover:text-blue-400"><i class="fab fa-twitter"></i></a>
+        <a href="https://instagram.com" target="_blank" class="hover:text-pink-500"><i class="fab fa-instagram"></i></a>
+      </div>
+
+      <div class="text-gray-600 dark:text-gray-400 text-sm">© 2025 ShopMate. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    let cartCount = 0;
+    function addToCart(product) {
+      cartCount++;
+      document.getElementById("cart-count").textContent = cartCount;
+      alert(product + " added to cart!");
+    }
+
+    function subscribeNewsletter() {
+      const email = document.getElementById("email") ? document.getElementById("email").value : "";
+      const message = document.getElementById("message");
+      if (!email || !email.includes("@")) {
+        if (message) {
+          message.textContent = "❌ Please enter a valid email address.";
+          message.className = "mt-4 text-sm text-red-500";
+        }
+      } else {
+        if (message) {
+          message.textContent = "✅ Thank you for subscribing!";
+          message.className = "mt-4 text-sm text-green-500";
+        }
+        const emailInput = document.getElementById("email");
+        if (emailInput) emailInput.value = "";
+      }
+    }
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("show");
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll(".fade-in").forEach(el => observer.observe(el));
+
+    const menuBtn = document.getElementById("menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+    }
+
+    const html = document.documentElement;
+    const themeToggle = document.getElementById("theme-toggle");
+    const themeToggleMobile = document.getElementById("theme-toggle-mobile");
+
+    function setTheme(isDark) {
+      if (isDark) {
+        html.classList.add("dark");
+        if (themeToggle) themeToggle.textContent = "☀️";
+        if (themeToggleMobile) themeToggleMobile.textContent = "☀️";
+        localStorage.setItem("theme", "dark");
+      } else {
+        html.classList.remove("dark");
+        if (themeToggle) themeToggle.textContent = "🌙";
+        if (themeToggleMobile) themeToggleMobile.textContent = "🌙";
+        localStorage.setItem("theme", "light");
+      }
+    }
+
+    function toggleTheme() {
+      setTheme(!html.classList.contains("dark"));
+    }
+
+    if (themeToggle) themeToggle.addEventListener("click", toggleTheme);
+    if (themeToggleMobile) themeToggleMobile.addEventListener("click", toggleTheme);
+
+    (function initTheme() {
+      try {
+        const savedTheme = localStorage.getItem("theme");
+        if (savedTheme === "dark") {
+          setTheme(true);
+        } else if (savedTheme === "light") {
+          setTheme(false);
+        } else {
+          setTheme(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        }
+      } catch (e) {
+        // fallback
+        setTheme(false);
+      }
+    })();
+  </script>
+</body>
+</html>
